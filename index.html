@@ -1,0 +1,191 @@
+
+
+
+<!DOCTYPE html>
+
+<html lang="ro">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AC Event Design</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif}
+
+header{padding:22px;text-align:center;border-bottom:1px solid #444}
+
+.logo{font: bold 38px Georgia;color:silver}
+
+.hero{text-align:center;padding:45px 20px;background:linear-gradient(145deg,#393939,#111)}
+
+h1,h2{font-family:Georgia,serif}
+
+main{max-width:950px;margin:auto;padding:20px}
+
+button{cursor:pointer;background:silver;color:#111;border:0;border-radius:10px;padding:12px 18px;font-weight:bold}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
+
+.card{background:#222;border:1px solid #444;border-radius:14px;overflow:hidden;padding-bottom:15px;text-align:center}
+
+.inv{margin:10px;padding:12px;aspect-ratio:3/4;display:grid;place-items:center;border:3px double silver;font:26px Georgia}
+
+.black{background:linear-gradient(135deg,#050505,#444)}
+
+.blue{background:linear-gradient(135deg,#e1f1ff,#8cb4dc);color:#234}
+
+.cream{background:linear-gradient(135deg,#fff8eb,#d9c3aa);color:#594638}
+
+.red{background:linear-gradient(135deg,#70243b,#b85a75)}
+
+form{display:grid;gap:12px}
+
+input,select,textarea{width:100%;padding:12px;background:#222;color:white;border:1px solid #555;border-radius:8px;font:inherit}
+
+footer{text-align:center;color:#aaa;padding:25px}
+
+</style>
+
+</head>
+
+<body>
+
+<header><div class="logo">AC</div>EVENT DESIGN</header>
+
+<section class="hero">
+
+<h1>Invitații digitale</h1>
+
+<p>Invitații personalizate pentru momente de neuitat.</p>
+
+<button onclick="document.getElementById('catalog').scrollIntoView()">Vezi colecția</button>
+
+</section>
+
+<main>
+
+<h2 id="catalog">Colecția noastră</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="inv black">Majorat<br>18 ani</div>
+
+<h3>Majorat</h3><p>25 lei</p>
+
+<button onclick="alege('Majorat')">Comandă</button>
+
+</div>
+
+<div class="card">
+
+<div class="inv blue">Botez</div>
+
+<h3>Botez</h3><p>25 lei</p>
+
+<button onclick="alege('Botez')">Comandă</button>
+
+</div>
+
+<div class="card">
+
+<div class="inv cream">Nuntă</div>
+
+<h3>Nuntă</h3><p>40 lei</p>
+
+<button onclick="alege('Nuntă')">Comandă</button>
+
+</div>
+
+<div class="card">
+
+<div class="inv red">La mulți ani</div>
+
+<h3>Aniversare</h3><p>30 lei</p>
+
+<button onclick="alege('Aniversare')">Comandă</button>
+
+</div>
+
+</div>
+
+<h2 id="comanda">Solicită o invitație</h2>
+
+<form id="formular">
+
+<label>Numele clientului</label>
+
+<input id="nume" required>
+
+<label>Tipul invitației</label>
+
+<select id="tip">
+
+<option>Majorat</option>
+
+<option>Botez</option>
+
+<option>Nuntă</option>
+
+<option>Aniversare</option>
+
+</select>
+
+<label>Data evenimentului</label>
+
+<input id="data" type="date" required>
+
+<label>Detalii și culori</label>
+
+<textarea id="detalii" rows="5" required></textarea>
+
+<button type="submit">Trimite cererea prin e-mail</button>
+
+</form>
+
+<p>Se va deschide aplicația de e-mail pentru confirmarea trimiterii.</p>
+
+</main>
+
+<footer>© AC Event Design</footer>
+
+<script>
+
+function alege(t){
+
+document.getElementById('tip').value=t;
+
+document.getElementById('comanda').scrollIntoView();
+
+}
+
+document.getElementById('formular').onsubmit=function(e){
+
+e.preventDefault();
+
+const v=id=>document.getElementById(id).value;
+
+const body='Nume: '+v('nume')+
+
+'\nInvitație: '+v('tip')+
+
+'\nData: '+v('data')+
+
+'\nDetalii: '+v('detalii');
+
+  };
+
+</script>
+
+</body>
+
+</html>
+location.href='mailto:eventdesignac@gmail.com?subject='+encodeURIComponent('Comandă AC Event Design')+'&body='+encodeURIComponent(body);
