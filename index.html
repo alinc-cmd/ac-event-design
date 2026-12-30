@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="ro">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AC Event Design</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+
+header{text-align:center;padding:25px;border-bottom:1px solid #55462d}
+
+.logo{font: bold 48px Georgia;color:#e5c27b}
+
+.brand{letter-spacing:5px;font-size:13px}
+
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(145deg,#332819,#101010)}
+
+h1,h2,h3{font-family:Georgia,serif}
+
+h1{font-size:clamp(36px,8vw,64px);margin:12px 0}
+
+h2{font-size:30px}
+
+.gold{color:#e5c27b;letter-spacing:3px;font-size:12px}
+
+p{line-height:1.6}
+
+button,.btn{display:inline-block;background:#e5c27b;color:#17120a;border:0;border-radius:12px;padding:14px 22px;font-weight:bold;font-size:15px;cursor:pointer;text-decoration:none}
+
+main{max-width:1000px;margin:auto;padding:25px 16px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+.card{background:#1c1c1c;border:1px solid #494033;border-radius:18px;padding:12px;text-align:center}
+
+.preview{aspect-ratio:3/4;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:12px;position:relative;overflow:hidden}
+
+.frame{width:100%;height:100%;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:-7px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;font-family:Georgia,serif}
+
+.frame strong{font-size:clamp(22px,5vw,38px);font-weight:normal}
+
+.frame small{font-size:10px;letter-spacing:2px;margin:12px 0}
+
+.black{background:linear-gradient(145deg,#050505,#40301b);color:#e5c27b}
+
+.blue{background:linear-gradient(145deg,#e1f3ff,#8cbce7);color:#244669}
+
+.cream{background:linear-gradient(145deg,#fff8eb,#e1c9a7);color:#785831}
+
+.pink{background:linear-gradient(145deg,#ffe6ed,#d897ad);color:#74384b}
+
+.price{color:#e5c27b;font-weight:bold}
+
+.card h3{margin:12px 0 5px}
+
+.card button{width:100%;padding:12px 5px}
+
+form{background:#1c1c1c;border:1px solid #494033;border-radius:18px;padding:20px}
+
+label{display:block;margin:14px 0 6px}
+
+input,select,textarea{width:100%;padding:13px;border:1px solid #555;border-radius:9px;background:#111;color:white;font:inherit}
+
+textarea{min-height:110px}
+
+footer{text-align:center;padding:25px;color:#bbb;font-size:13px;border-top:1px solid #444}
+
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">♛ AC</div>
+
+<div class="brand">EVENT DESIGN</div>
+
+</header>
+
+<section class="hero">
+
+<div class="gold">COLECȚII DIGITALE</div>
+
+<h1>Invitații digitale</h1>
+
+<p>Invitații personalizate pentru momente de neuitat.</p>
+
+<a class="btn" href="#colectie">Vezi colecția</a>
+
+</section>
+
+<main>
+
+<section id="colectie">
+
+<h2>Colectia noastră</h2>
+
+<p>Alege un model și personalizează-l pentru evenimentul tău.</p>
+
+<div class="grid">
+
+<article class="card">
+
+<div class="preview black"><div class="frame"><small>INVITAȚIE</small><strong>Majorat</strong><strong>18 ani</strong><small>✦ ✦ ✦</small></div></div>
+
+<h3>Majorat</h3><p class="price">25 lei</p>
+
+<button onclick="alege('Majorat')">Comandă</button>
+
+</article>
+
+<article class="card">
+
+<div class="preview blue"><div class="frame"><small>INVITAȚIE</small><strong>Botez</strong><small>✦ ✦ ✦</small></div></div>
+
+<h3>Botez</h3><p class="price">25 lei</p>
+
+<button onclick="alege('Botez')">Comandă</button>
+
+</article>
+
+<article class="card">
+
+<div class="preview cream"><div class="frame"><small>INVITAȚIE</small><strong>Nuntă</strong><small>♡</small></div></div>
+
+<h3>Nuntă</h3><p class="price">35 lei</p>
+
+<button onclick="alege('Nuntă')">Comandă</button>
+
+</article>
+
+<article class="card">
+
+<div class="preview pink"><div class="frame"><small>INVITAȚIE</small><strong>Aniversare</strong><small>✦ ✦ ✦</small></div></div>
+
+<h3>Aniversare</h3><p class="price">25 lei</p>
+
+<button onclick="alege('Aniversare')">Comandă</button>
+
+</article>
+
+</div>
+
+</section>
+
+<section id="comanda">
+
+<h2>Comandă invitația</h2>
+
+<form id="formular">
+
+<label for="nume">Numele tău</label>
+
+<input id="nume" required placeholder="Nume și prenume">
+
+<label for="model">Modelul ales</label>
+
+<select id="model" required>
+
+<option value="">Alege modelul</option>
+
+<option>Majorat</option>
+
+<option>Botez</option>
+
+<option>Nuntă</option>
+
+<option>Aniversare</option>
+
+</select>
+
+<label for="data">Data evenimentului</label>
+
+<input type="date" id="data" required>
+
+<label for="detalii">Detalii pentru invitație</label>
+
+<textarea id="detalii" required placeholder="Nume, locație, oră și alte detalii"></textarea>
+
+<p><button type="submit">Trimite cererea prin e-mail</button></p>
+
+<small>Se va deschide aplicația de e-mail. Verifică mesajul și apasă Trimite.</small>
+
+</form>
+
+</section>
+
+</main>
+
+<footer>
+
+© AC Event Design<br>
+
+Invitații digitale personalizate<br>
+
+<a style="color:#e5c27b" href="mailto:eventdesignac@gmail.com">Contact</a>
+
+</footer>
+
+<script>
+
+function alege(model){
+
+document.getElementById('model').value=model;
+
+document.getElementById('comanda').scrollIntoView({behavior:'smooth'});
+
+}
+
+document.getElementById('formular').addEventListener('submit',function(e){
+
+e.preventDefault();
+
+const nume=document.getElementById('nume').value;
+
+const model=document.getElementById('model').value;
+
+const data=document.getElementById('data').value;
+
+const detalii=document.getElementById('detalii').value;
+
+const mesaj="Nume: "+nume+"\nModel: "+model+"\nData: "+data+"\nDetalii: "+detalii;
+
+window.location.href="mailto:eventdesignac@gmail.com?subject="+encodeURIComponent("Comandă invitație – "+model)+"&body="+encodeURIComponent(mesaj);
+
+});
+
+</script>
+
+</body>
+
+</html>
